@@ -42,6 +42,11 @@ Future<void> main(List<String> arguments) async {
       abbr: 'h',
       negatable: false,
       help: 'Show command usage.',
+    )
+    ..addFlag(
+      'version',
+      negatable: false,
+      help: 'Print the package version and exit.',
     );
 
   late final ArgResults args;
@@ -54,8 +59,13 @@ Future<void> main(List<String> arguments) async {
     return;
   }
 
+  if (args['version'] as bool) {
+    stdout.writeln('feature_flag_audit v$packageVersion');
+    return;
+  }
+
   if (args['help'] as bool) {
-    stdout.writeln('feature_flag_audit v1.2.1');
+    stdout.writeln('feature_flag_audit v$packageVersion');
     stdout.writeln(parser.usage);
     return;
   }

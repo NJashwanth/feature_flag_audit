@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Fixed `FirebaseConfig.copyWith` silently nulling out unspecified fields. Calling `copyWith(projectId: 'foo')` now preserves `serviceAccountPath` (and vice versa) instead of replacing it with `null`.
+- Fixed Firebase Remote Config comparison ignoring keys defined inside `parameterGroups`. Grouped keys are now merged with top-level `parameters`, so projects that organise flags into groups no longer get every grouped key reported as a `code_only_keys` false positive.
+- Added `--version` CLI flag.
+- Centralised the package version into `lib/src/version.dart` so `--help` and `--version` stay in sync with `pubspec.yaml` (previously `--help` was hard-coded to `v1.2.1` while the published package was `1.3.0`).
+
 ## 1.3.0
 
 - Added pipeline enforcement via a new `policy` configuration section.

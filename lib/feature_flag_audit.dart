@@ -12,3 +12,4 @@ export 'src/firebase/firebase_remote_config_client.dart';
 export 'src/policy/policy_evaluator.dart';
 export 'src/scan/audit_scanner.dart';
 export 'src/scan/key_comparison.dart';
+export 'src/version.dart';
