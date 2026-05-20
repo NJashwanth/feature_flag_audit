@@ -249,8 +249,8 @@ final class FirebaseConfig {
     String? serviceAccountPath,
   }) {
     return FirebaseConfig(
-      projectId: projectId,
-      serviceAccountPath: serviceAccountPath,
+      projectId: projectId ?? this.projectId,
+      serviceAccountPath: serviceAccountPath ?? this.serviceAccountPath,
     );
   }
 
