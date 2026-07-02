@@ -23,7 +23,7 @@ Add it to `dev_dependencies` in your Flutter project:
 
 ```yaml
 dev_dependencies:
-  feature_flag_audit: ^1.3.0
+  feature_flag_audit: ^1.3.1
 ```
 
 Or activate globally to run from anywhere:
@@ -285,6 +285,7 @@ dart run feature_flag_audit [options]
 | `--policy-code-only`        | Override policy for `code_only_keys` (`fail`/`warn`/`pass`)        |
 | `--policy-console-only`     | Override policy for `console_only_keys` (`fail`/`warn`/`pass`)     |
 | `--policy-unresolved`       | Override policy for `unresolved_references` (`fail`/`warn`/`pass`) |
+| `--version`                 | Print the package version and exit                                  |
 | `-h, --help`                | Show usage                                                          |
 
 ### Exit codes

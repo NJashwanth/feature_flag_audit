@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.3.1
 
 - Fixed `FirebaseConfig.copyWith` silently nulling out unspecified fields. Calling `copyWith(projectId: 'foo')` now preserves `serviceAccountPath` (and vice versa) instead of replacing it with `null`.
 - Fixed Firebase Remote Config comparison ignoring keys defined inside `parameterGroups`. Grouped keys are now merged with top-level `parameters`, so projects that organise flags into groups no longer get every grouped key reported as a `code_only_keys` false positive.
