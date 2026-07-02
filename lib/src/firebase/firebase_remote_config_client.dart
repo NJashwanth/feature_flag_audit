@@ -69,15 +69,41 @@ final class FirebaseRemoteConfigClient {
         );
       }
 
-      final parameters = templateJson['parameters'];
-      if (parameters is! Map<String, dynamic>) {
-        return const <String>[];
-      }
-
-      final keys = parameters.keys.toList()..sort();
-      return List.unmodifiable(keys);
+      return extractParameterKeys(templateJson);
     } finally {
       client.close();
     }
+  }
+
+  /// Extracts the set of parameter keys from a parsed Remote Config template.
+  ///
+  /// Reads keys from both the top-level `parameters` map and from every
+  /// `parameterGroups[*].parameters` map. Keys defined inside a group do not
+  /// appear in the top-level `parameters` object, so omitting them causes the
+  /// audit to report grouped keys as code-only false positives.
+  ///
+  /// Exposed as a public static method so the parsing logic can be unit-tested
+  /// without exercising the live Firebase HTTP path.
+  static List<String> extractParameterKeys(Map<String, dynamic> templateJson) {
+    final keys = <String>{};
+
+    final parameters = templateJson['parameters'];
+    if (parameters is Map<String, dynamic>) {
+      keys.addAll(parameters.keys);
+    }
+
+    final parameterGroups = templateJson['parameterGroups'];
+    if (parameterGroups is Map<String, dynamic>) {
+      for (final group in parameterGroups.values) {
+        if (group is! Map<String, dynamic>) continue;
+        final groupParameters = group['parameters'];
+        if (groupParameters is Map<String, dynamic>) {
+          keys.addAll(groupParameters.keys);
+        }
+      }
+    }
+
+    final sortedKeys = keys.toList()..sort();
+    return List.unmodifiable(sortedKeys);
   }
 }
